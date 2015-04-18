@@ -4,10 +4,10 @@ Structure of the 0xD8-byte [Amiibo](http://3dbrew.org/wiki/Amiibo) NFC AppData:
 * 0x8 u8: Fighter appearance, 0-based. When an invalid value is used, smash uses value0 instead.
 * 0x9 4 u8s: These 4 bytes control each of the specials, starting at the first byte: neutral, side, up, and down. This is 0-based: in-game 1 == 0x0, and so on. When a value is invalid, value0 is used instead.
 * 0xd 4 u8s: These control the bonus effects. When a value is invalid, no effect is used at all. 0xff is the value smash stores here when no effect is selected for this slot.
-* 0x11 s16: Attack value (for example, 14 == "Attack + 14")
-* 0x13 s16: Defense value
-* 0x15 s16: Speed value
-* 0x7c u32: Data here seems to control the level somehow, etc.
+* 0x11 s16: Little-endian attack value (for example, 14 == "Attack + 14")
+* 0x13 s16: Little-endian defense value
+* 0x15 s16: Little-endian speed value
+* 0x7c u32(?): Data here seems to control the level somehow, etc.
 
 The AppData *itself* doesn't contain any checksum/CRC at all.
 
